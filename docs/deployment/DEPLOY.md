@@ -23,31 +23,45 @@ uvicorn>=0.25.0
 pydantic>=2.0.0
 ```
 
-## 3. 本地开发部署
+## 3. 安装方式
 
-### 3.1 克隆仓库
+### 3.1 从 PyPI 安装 (推荐，待发布)
 
 ```bash
-git clone <repository-url>
-cd tradingagents-mcp
+pip install tradingagents-mcp
 ```
 
-### 3.2 创建虚拟环境
+### 3.2 从 GitHub 安装 (当前可用)
 
 ```bash
+pip install git+https://github.com/vinceyang/tradingagents-mcp.git
+```
+
+### 3.3 本地开发安装
+
+```bash
+# 克隆仓库
+git clone https://github.com/vinceyang/tradingagents-mcp.git
+cd tradingagents-mcp
+
+# 创建虚拟环境
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
 # 或
 venv\Scripts\activate  # Windows
-```
 
-### 3.3 安装开发依赖
-
-```bash
+# 安装开发依赖
 pip install -e ".[dev]"
 ```
 
-### 3.4 配置环境变量
+### 3.4 使用 uv 安装 (快速)
+
+```bash
+# 安装 uv: https://github.com/astral-sh/uv
+uv pip install git+https://github.com/vinceyang/tradingagents-mcp.git
+```
+
+### 3.6 配置环境变量
 
 ```bash
 # 选择 LLM Provider
@@ -58,13 +72,13 @@ export OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxx
 export TRADINGAGENTS_RESULTS_DIR=~/tradingagents_results
 ```
 
-### 3.5 运行测试
+### 3.7 运行测试
 
 ```bash
 python -m pytest tests/ -v
 ```
 
-### 3.6 启动 MCP Server
+### 3.8 启动 MCP Server
 
 ```bash
 python -m tradingagents_mcp.server
@@ -72,10 +86,17 @@ python -m tradingagents_mcp.server
 
 ## 4. 生产部署
 
-### 4.1 使用 pip 安装
+### 4.1 使用 pip 安装 (推荐)
 
 ```bash
+# 方式 1: 从 PyPI 安装 (待发布)
 pip install tradingagents-mcp
+
+# 方式 2: 从 GitHub 安装 (当前可用)
+pip install git+https://github.com/vinceyang/tradingagents-mcp.git
+
+# 方式 3: 使用 uv
+uv pip install git+https://github.com/vinceyang/tradingagents-mcp.git
 ```
 
 ### 4.2 系统服务配置 (Linux)

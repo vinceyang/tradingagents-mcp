@@ -20,8 +20,24 @@ MCP Server for TradingAgents - 股票分析与交易决策工具
 
 ## 安装
 
+### 方式 1: 从 PyPI 安装 (推荐，待发布)
+
 ```bash
 pip install tradingagents-mcp
+```
+
+### 方式 2: 从 GitHub 安装 (当前可用)
+
+```bash
+pip install git+https://github.com/vinceyang/tradingagents-mcp.git
+```
+
+### 方式 3: 本地安装 (开发模式)
+
+```bash
+git clone https://github.com/vinceyang/tradingagents-mcp.git
+cd tradingagents-mcp
+pip install -e ".[dev]"
 ```
 
 ## 快速开始

@@ -2,8 +2,31 @@
 
 ## 1. 安装
 
+### 方式 1: 从 PyPI 安装 (推荐，待发布)
+
 ```bash
 pip install tradingagents-mcp
+```
+
+### 方式 2: 从 GitHub 安装 (当前可用)
+
+```bash
+pip install git+https://github.com/vinceyang/tradingagents-mcp.git
+```
+
+### 方式 3: 本地安装 (开发模式)
+
+```bash
+git clone https://github.com/vinceyang/tradingagents-mcp.git
+cd tradingagents-mcp
+pip install -e ".[dev]"
+```
+
+### 方式 4: 使用 uv (快速)
+
+```bash
+# 安装 uv: https://github.com/astral-sh/uv
+uv pip install git+https://github.com/vinceyang/tradingagents-mcp.git
 ```
 
 ## 2. 选择 LLM Provider
