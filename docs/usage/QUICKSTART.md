@@ -2,6 +2,15 @@
 
 ## 1. 安装
 
+### 前置依赖
+
+**重要**: `tradingagents-mcp` 依赖 `tradingagents` 核心包，需要先安装：
+
+```bash
+# 安装 tradingagents 核心包
+pip install git+https://github.com/vinceyang/tradingagents.git
+```
+
 ### 方式 1: 从 PyPI 安装 (推荐，待发布)
 
 ```bash

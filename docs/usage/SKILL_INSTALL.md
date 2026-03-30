@@ -2,6 +2,15 @@
 
 本文档介绍如何将 TradingAgents 安装为 OpenClaw/Claude Code 的 Skill。
 
+## 前置依赖
+
+**重要**: `tradingagents-mcp` 依赖 `tradingagents` 核心包，必须先安装：
+
+```bash
+# 安装 tradingagents 核心包
+pip install git+https://github.com/vinceyang/tradingagents.git
+```
+
 ## 安装方式对比
 
 | 方式 | 适用场景 | 复杂度 | 推荐度 |
@@ -19,14 +28,17 @@
 ### 步骤
 
 ```bash
-# 1. 安装包
+# 1. 安装 tradingagents 核心包（前置依赖）
+pip install git+https://github.com/vinceyang/tradingagents.git
+
+# 2. 安装 MCP Server
 pip install git+https://github.com/vinceyang/tradingagents-mcp.git
 
-# 2. 配置 LLM Provider
+# 3. 配置 LLM Provider
 export TRADINGAGENTS_LLM_PROVIDER=deepseek
 export OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxx
 
-# 3. 添加 MCP Server 到 OpenClaw
+# 4. 添加 MCP Server 到 OpenClaw
 openclaw mcp add tradingagents python -m tradingagents_mcp.server
 ```
 
@@ -61,9 +73,15 @@ AI: 我来为您分析苹果公司(AAPL)...
 
 ```bash
 # 1. 克隆仓库
+git clone https://github.com/vinceyang/tradingagents.git
 git clone https://github.com/vinceyang/tradingagents-mcp.git
 
-# 2. 安装依赖
+# 2. 安装 tradingagents 核心包（前置依赖）
+cd tradingagents
+pip install -e .
+
+# 3. 安装 MCP Server
+cd ../tradingagents-mcp
 pip install -e ".[dev]"
 
 # 3. 复制 skill 文件到 OpenClaw 配置目录

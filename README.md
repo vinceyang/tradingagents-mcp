@@ -20,6 +20,15 @@ MCP Server for TradingAgents - 股票分析与交易决策工具
 
 ## 安装
 
+### 前置依赖
+
+**重要**: `tradingagents-mcp` 依赖 `tradingagents` 核心包，需要先安装：
+
+```bash
+# 安装 tradingagents 核心包
+pip install git+https://github.com/vinceyang/tradingagents.git
+```
+
 ### 方式 1: 从 PyPI 安装 (推荐，待发布)
 
 ```bash
@@ -29,6 +38,13 @@ pip install tradingagents-mcp
 ### 方式 2: 从 GitHub 安装 (当前可用)
 
 ```bash
+# 先安装依赖
+git clone https://github.com/vinceyang/tradingagents.git
+cd tradingagents
+pip install -e .
+
+# 再安装 MCP Server
+cd ..
 pip install git+https://github.com/vinceyang/tradingagents-mcp.git
 ```
 
