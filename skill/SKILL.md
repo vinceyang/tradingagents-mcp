@@ -70,11 +70,31 @@ openclaw mcp add tradingagents python -m tradingagents_mcp.server
 
 ### 首次安装
 
-```bash
-# 1. 安装tradingagents-mcp包
-pip install tradingagents-mcp
+#### 方式 1: 从 PyPI 安装 (推荐，待发布)
 
-# 2. 选择 LLM Provider (选择一个)
+```bash
+pip install tradingagents-mcp
+```
+
+#### 方式 2: 从 GitHub 安装 (当前可用)
+
+```bash
+pip install git+https://github.com/vinceyang/tradingagents-mcp.git
+```
+
+#### 方式 3: 本地开发安装
+
+```bash
+git clone https://github.com/vinceyang/tradingagents-mcp.git
+cd tradingagents-mcp
+pip install -e ".[dev]"
+```
+
+### 配置 LLM Provider
+
+选择并配置 LLM 厂商：
+
+```bash
 # DeepSeek (推荐)
 export TRADINGAGENTS_LLM_PROVIDER=deepseek
 export OPENAI_API_KEY=your_deepseek_key
@@ -87,8 +107,56 @@ export OPENAI_API_KEY=your_qianwen_key
 export TRADINGAGENTS_LLM_PROVIDER=minimax
 export OPENAI_API_KEY=your_minimax_key
 
-# 3. 添加到OpenClaw
+# OpenAI
+export TRADINGAGENTS_LLM_PROVIDER=openai
+export OPENAI_API_KEY=your_openai_key
+
+# Anthropic
+export TRADINGAGENTS_LLM_PROVIDER=anthropic
+export ANTHROPIC_API_KEY=your_anthropic_key
+
+# Google
+export TRADINGAGENTS_LLM_PROVIDER=google
+export GOOGLE_API_KEY=your_google_key
+```
+
+### 安装 Skill 到 OpenClaw
+
+#### 方式 A: 使用 MCP Server (推荐)
+
+```bash
+# 添加 MCP Server 到 OpenClaw
 openclaw mcp add tradingagents python -m tradingagents_mcp.server
+```
+
+#### 方式 B: 使用 Skill 文件
+
+```bash
+# 1. 复制 skill 文件到 OpenClaw skills 目录
+cp skill/SKILL.md ~/.config/openclaw/skills/trading-agents.md
+
+# 2. 编辑 skill 文件，更新路径配置
+# 修改其中的命令路径为你的安装路径
+
+# 3. 重启 OpenClaw
+openclaw restart
+```
+
+#### 方式 C: 手动注册
+
+在 `~/.config/openclaw/config.yaml` 中添加：
+
+```yaml
+skills:
+  - name: trading-agents
+    path: /path/to/tradingagents-mcp/skill/SKILL.md
+
+mcp_servers:
+  - name: tradingagents
+    command: python -m tradingagents_mcp.server
+    env:
+      TRADINGAGENTS_LLM_PROVIDER: deepseek
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
 ```
 
 ### 验证安装
@@ -96,6 +164,30 @@ openclaw mcp add tradingagents python -m tradingagents_mcp.server
 ```bash
 # 测试 MCP Server
 python -m tradingagents_mcp.server
+
+# 验证 Skill 已加载
+openclaw skill list
+# 应显示 trading-agents
+```
+
+### 完整安装示例
+
+**DeepSeek + OpenClaw 完整安装:**
+
+```bash
+# 1. 安装包
+pip install git+https://github.com/vinceyang/tradingagents-mcp.git
+
+# 2. 配置环境变量
+export TRADINGAGENTS_LLM_PROVIDER=deepseek
+export OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxx
+
+# 3. 添加 MCP Server
+openclaw mcp add tradingagents python -m tradingagents_mcp.server
+
+# 4. 验证
+openclaw mcp list
+# 应显示: tradingagents
 ```
 
 ## 使用场景
@@ -232,7 +324,14 @@ python --version
 
 # 使用pip安装
 pip install --upgrade pip
-pip install tradingagents-mcp
+
+# 方式1: 从GitHub安装
+pip install git+https://github.com/vinceyang/tradingagents-mcp.git
+
+# 方式2: 本地安装
+git clone https://github.com/vinceyang/tradingagents-mcp.git
+cd tradingagents-mcp
+pip install -e ".[dev]"
 ```
 
 ### MCP Server不响应

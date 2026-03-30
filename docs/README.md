@@ -8,6 +8,7 @@
 - [快速开始指南](usage/QUICKSTART.md) - 5 分钟上手
 - [使用指南](usage/GUIDE.md) - 详细使用说明
 - [工具详解](usage/TOOLS.md) - 所有工具详细介绍
+- [Skill 安装指南](usage/SKILL_INSTALL.md) - OpenClaw/Claude Code 安装方法
 
 ### 架构设计
 - [设计文档](architecture/DESIGN.md) - 系统架构和设计决策
